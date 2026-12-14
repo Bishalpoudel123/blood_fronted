@@ -1,0 +1,15 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+class SecureTokenStorage {
+  final _store = const FlutterSecureStorage();
+
+  Future<String?> get access => _store.read(key: 'access');
+  Future<String?> get refresh => _store.read(key: 'refresh');
+
+  Future<void> save(String access, String refresh) async {
+    await _store.write(key: 'access', value: access);
+    await _store.write(key: 'refresh', value: refresh);
+  }
+
+  Future<void> clear() => _store.deleteAll();
+}
